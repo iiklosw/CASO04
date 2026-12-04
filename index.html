@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoRecicla Tech — Economia Circular & E-Waste</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MOLDURA MOBILE (390px) -->
+  <div class="device-frame">
+    <div class="device-notch"></div>
+
+    <!-- SPLASH SCREEN COM PLANETA TERRA GIRANDO -->
+    <section id="splash-screen" class="splash-screen">
+      <div class="splash-content">
+        <div class="planet-orbit">
+          <div class="planet-globe">
+            <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+        </div>
+
+        <span class="splash-tag">CIRCULAR TECH INITIATIVE</span>
+        <h1 class="splash-logo">EcoRecicla<span>Tech</span></h1>
+        <p class="splash-tagline">Transforme lixo eletrônico em impacto ambiental real e recompensas verdes.</p>
+
+        <div class="boot-track">
+          <div class="boot-fill"></div>
+        </div>
+
+        <button id="btn-start" class="btn-splash">
+          Iniciar Missão Verde
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- HEADER SUPERIOR COM CONTADOR DE CO2 E ECOBITS -->
+    <header class="app-header">
+      <div class="header-title-group">
+        <span class="header-kicker">Economia Circular</span>
+        <h2 id="header-title" class="header-title">Minha Árvore</h2>
+      </div>
+
+      <div class="header-metrics">
+        <div class="metric-pill co2-pill" title="CO₂ Evitado na Atmosfera">
+          <span class="dot-emerald"></span>
+          <span><strong id="hud-co2">0.0</strong> kg CO₂</span>
+        </div>
+
+        <div class="metric-pill bits-pill" title="Saldo EcoBits">
+          <span class="dot-lime"></span>
+          <strong id="hud-ecobits">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEWPORT PRINCIPAL -->
+    <main class="app-viewport">
+
+      <!-- ABA 1: MINHA ÁRVORE VIRTUAL & IMPACTO -->
+      <section id="screen-tree" class="screen active">
+        <div class="tree-sanctuary">
+          <div class="sanctuary-top">
+            <span id="tree-stage-badge" class="stage-pill">ESTÁGIO 1 • SEMENTE TECH</span>
+            <span id="tree-items-count" class="items-pill">0 itens reciclados</span>
+          </div>
+
+          <!-- Ilustração Vetorial Dinâmica da Árvore -->
+          <div class="tree-visual-box" id="tree-visual-container">
+            <!-- SVG injetado conforme evolução -->
+          </div>
+
+          <h3 id="tree-title" class="tree-name">Broto de Silício</h3>
+          <p id="tree-subtitle" class="tree-desc">Registre descartes eletrônicos para nutrir sua árvore e restaurar o ecossistema.</p>
+
+          <div class="growth-bar-wrap">
+            <div class="growth-labels">
+              <span>Progresso de Evolução</span>
+              <span id="tree-xp-label">0 / 100 EcoBits</span>
+            </div>
+            <div class="growth-track">
+              <div id="tree-growth-bar" class="growth-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculadora Ecológica Acumulada -->
+        <div class="section-header">
+          <h3>Impacto Ambiental Salvo</h3>
+          <span class="live-tag">TEMPO REAL</span>
+        </div>
+
+        <div class="impact-grid">
+          <div class="impact-card">
+            <span class="impact-label">Metal Recuperado</span>
+            <strong id="stat-metal" class="impact-value">0 g</strong>
+            <span class="impact-sub">Cobre, lítio e alumínio</span>
+          </div>
+
+          <div class="impact-card">
+            <span class="impact-label">Plástico Evitado</span>
+            <strong id="stat-plastic" class="impact-value">0 g</strong>
+            <span class="impact-sub">Polímeros de carcaças</span>
+          </div>
+
+          <div class="impact-card">
+            <span class="impact-label">Carbono Neutro</span>
+            <strong id="stat-co2-card" class="impact-value">0.0 kg</strong>
+            <span class="impact-sub">Emissões de CO₂ evitadas</span>
+          </div>
+
+          <div class="impact-card">
+            <span class="impact-label">Energia Poupada</span>
+            <strong id="stat-energy" class="impact-value">0 kWh</strong>
+            <span class="impact-sub">Mineração evitada</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 2: DESCARTAR ITEM (REGISTRO & CALCULADORA) -->
+      <section id="screen-recycle" class="screen">
+        <div class="info-banner">
+          <p>Selecione o resíduo eletrônico entregue no ponto de coleta para calcular o impacto e gerar <strong>EcoBits</strong>.</p>
+        </div>
+
+        <form id="recycle-form" class="recycle-card">
+          <label class="form-label" for="ewaste-type">Tipo de Lixo Eletrônico</label>
+          <select id="ewaste-type" class="form-select">
+            <option value="cabo">Cabos, Carregadores & Fones (+30 EcoBits)</option>
+            <option value="pilha">Pilhas & Baterias Portáteis (+45 EcoBits)</option>
+            <option value="celular">Celular ou Tablet Antigo (+120 EcoBits)</option>
+            <option value="periferico">Teclado, Mouse ou Controle (+65 EcoBits)</option>
+            <option value="placa">Placa Eletrônica / Componentes (+90 EcoBits)</option>
+          </select>
+
+          <label class="form-label" for="ewaste-qty">Quantidade de Unidades</label>
+          <div class="qty-stepper">
+            <button type="button" id="btn-qty-minus" class="step-btn">−</button>
+            <input type="number" id="ewaste-qty" value="1" min="1" max="20" readonly>
+            <button type="button" id="btn-qty-plus" class="step-btn">+</button>
+          </div>
+
+          <label class="form-label" for="ewaste-point">Ponto de Entrega</label>
+          <select id="ewaste-point" class="form-select">
+            <option value="Ecoponto Escola Técnica">Ecoponto Escola Técnica (Pátio Central)</option>
+            <option value="Hub Sustentável Centro">Hub Sustentável Praça da Matriz</option>
+            <option value="Estação Verde Biblioteca">Estação Verde Biblioteca Municipal</option>
+          </select>
+
+          <!-- Prévia da Calculadora Ecológica -->
+          <div class="preview-box">
+            <span class="preview-title">PRÉVIA DO IMPACTO DESTE DESCARTE</span>
+            <div class="preview-metrics">
+              <div>
+                <strong id="prev-co2">0.4 kg</strong>
+                <span>CO₂ evitado</span>
+              </div>
+              <div>
+                <strong id="prev-metal">35 g</strong>
+                <span>Metal salvo</span>
+              </div>
+              <div>
+                <strong id="prev-bits" class="text-lime">+30</strong>
+                <span>EcoBits</span>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            Confirmar Descarte Ecológico
+          </button>
+        </form>
+
+        <div class="section-header" style="margin-top: 18px;">
+          <h3>Histórico Recente</h3>
+          <span id="history-count" class="count-pill">0</span>
+        </div>
+        <div id="recycle-history" class="history-list">
+          <!-- Renderizado via JS -->
+        </div>
+      </section>
+
+      <!-- ABA 3: PONTOS DE COLETA DO BAIRRO -->
+      <section id="screen-points" class="screen">
+        <!-- Mapa Esquemático Interativo do Bairro -->
+        <div class="radar-map">
+          <div class="radar-grid"></div>
+          <div class="radar-header">
+            <span class="radar-badge">MAPA INTERATIVO • BAIRRO</span>
+            <span class="radar-status">3 Ecopontos Ativos</span>
+          </div>
+
+          <div class="map-pins">
+            <button class="map-pin active" style="top: 38%; left: 26%;" onclick="selectCollectionPoint(0)">
+              <span class="pin-pulse"></span>
+              <span class="pin-label">01</span>
+            </button>
+            <button class="map-pin" style="top: 56%; left: 64%;" onclick="selectCollectionPoint(1)">
+              <span class="pin-pulse"></span>
+              <span class="pin-label">02</span>
+            </button>
+            <button class="map-pin" style="top: 28%; left: 72%;" onclick="selectCollectionPoint(2)">
+              <span class="pin-pulse"></span>
+              <span class="pin-label">03</span>
+            </button>
+          </div>
+
+          <div id="selected-point-overlay" class="map-overlay-card">
+            <!-- Detalhe rápido do ponto selecionado -->
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3>Lista de Ecopontos</h3>
+        </div>
+        <div id="points-list" class="points-list">
+          <!-- Renderizado via JS -->
+        </div>
+      </section>
+
+      <!-- ABA 4: LOJA VERDE (RECOMPENSAS) -->
+      <section id="screen-store" class="screen">
+        <div class="store-wallet-banner">
+          <div>
+            <span>SALDO DISPONÍVEL PARA TROCA</span>
+            <h3><strong id="store-balance">0</strong> EcoBits</h3>
+          </div>
+          <span class="store-badge">PARCEIROS LOCAIS</span>
+        </div>
+
+        <div id="rewards-grid" class="rewards-grid">
+          <!-- Renderizado via JS -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- NOTIFICAÇÃO TOAST -->
+    <div id="toast" class="toast"></div>
+
+    <!-- BOTTOM NAVIGATION BAR (4 ABAS OBRIGATÓRIAS) -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-screen="screen-tree" data-title="Minha Árvore">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22v-7"/><path d="M9 15c-3 0-5-2-5-5 0-2.5 1.8-4.5 4.2-4.9C9 2.8 10.4 2 12 2s3 .8 3.8 3.1C18.2 5.5 20 7.5 20 10c0 3-2 5-5 5H9z"/>
+        </svg>
+        <span>Minha Árvore</span>
+      </button>
+
+      <button class="nav-btn" data-screen="screen-recycle" data-title="Descartar Item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="7 19 12 14 17 19"/><polyline points="17 5 12 10 7 5"/><line x1="12" y1="14" x2="12" y2="21"/><line x1="12" y1="3" x2="12" y2="10"/>
+        </svg>
+        <span>Descartar</span>
+      </button>
+
+      <button class="nav-btn" data-screen="screen-points" data-title="Pontos de Coleta">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>Coleta</span>
+      </button>
+
+      <button class="nav-btn" data-screen="screen-store" data-title="Loja Verde">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span>Loja Verde</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
